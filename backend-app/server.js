@@ -559,11 +559,14 @@ app.use((req, res) => {
     error: "API route not found"
   });
 });
-
 // =============================
 // START BACKEND SERVER
 // =============================
 
-app.listen(PORT, () => {
-  console.log(`Backend running at http://localhost:${PORT}`);
-});
+if (!process.env.VERCEL) {
+  app.listen(PORT, () => {
+    console.log(`Backend running at http://localhost:${PORT}`);
+  });
+}
+
+export default app;

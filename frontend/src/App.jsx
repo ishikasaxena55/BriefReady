@@ -1,8 +1,10 @@
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { jsPDF } from "jspdf";
 import "./App.css";
 
-const API = "http://localhost:5000";
+const API = (
+  import.meta.env.VITE_API_URL || "http://localhost:5000"
+).replace(/\/+$/, "");
 
 const DEMO = `Build an ecommerce website with user login,
 product search, shopping cart and admin dashboard.
@@ -23,9 +25,19 @@ from the first version.`;
 async function api(path, body) {
   const response = await fetch(`${API}${path}`, {
     method: "POST",
-    headers: { "Content-Type": "application/json" },
+    headers: {
+      "Content-Type": "application/json"
+    },
     body: JSON.stringify(body)
   });
+
+  const contentType = response.headers.get("content-type") || "";
+
+  if (!contentType.includes("application/json")) {
+    throw new Error(
+      "Backend unavailable. Please check the backend URL and deployment."
+    );
+  }
 
   const data = await response.json();
 
@@ -57,11 +69,15 @@ export default function App() {
   const pendingCount = missing.length - resolvedCount;
 
   const originalScore = Number(analysis?.score || 0);
+
   const score = Math.min(
     100,
-    originalScore + Math.round(
-      missing.length ? 15 * resolvedCount / missing.length : 0
-    )
+    originalScore +
+      Math.round(
+        missing.length
+          ? 15 * resolvedCount / missing.length
+          : 0
+      )
   );
 
   function questionFor(i) {
@@ -89,7 +105,9 @@ export default function App() {
     setError("");
 
     try {
-      const data = await api("/api/analyze", { request });
+      const data = await api("/api/analyze", {
+        request
+      });
 
       setAnalysis(data);
       setAnswers({});
@@ -105,7 +123,10 @@ export default function App() {
   }
 
   function updateAnswer(i, value) {
-    setAnswers(old => ({ ...old, [i]: value }));
+    setAnswers(old => ({
+      ...old,
+      [i]: value
+    }));
 
     setValidation(old => {
       const next = { ...old };
@@ -126,12 +147,15 @@ export default function App() {
     setError("");
 
     try {
-      const result = await api("/api/validate-clarification", {
-        request,
-        question: questionFor(i),
-        answer: answers[i],
-        missingDetail: missing[i]
-      });
+      const result = await api(
+        "/api/validate-clarification",
+        {
+          request,
+          question: questionFor(i),
+          answer: answers[i],
+          missingDetail: missing[i]
+        }
+      );
 
       setValidation(old => ({
         ...old,
@@ -209,7 +233,12 @@ export default function App() {
 
     function write(value, heading = false) {
       const content = String(value || "Not specified");
-      doc.setFont("helvetica", heading ? "bold" : "normal");
+
+      doc.setFont(
+        "helvetica",
+        heading ? "bold" : "normal"
+      );
+
       doc.setFontSize(heading ? 14 : 10);
 
       const lines = doc.splitTextToSize(content, 175);
@@ -237,9 +266,12 @@ export default function App() {
       ["Excluded Features", brief.excluded],
       ["Risks", brief.risks],
       ["Deliverables", brief.deliverables]
-    ].forEach(([label, items]) => {
+    ].forEach(([label, values]) => {
       write(label, true);
-      (items || []).forEach(item => write(`- ${item}`));
+
+      (values || []).forEach(item => {
+        write(`- ${item}`);
+      });
     });
 
     write("Project Details", true);
@@ -291,9 +323,12 @@ export default function App() {
     return (
       <div className="br-card">
         <h3>{title}</h3>
+
         {values?.length ? (
           <ul>
-            {values.map((v, i) => <li key={i}>{v}</li>)}
+            {values.map((v, i) => (
+              <li key={i}>{v}</li>
+            ))}
           </ul>
         ) : (
           <p className="br-muted">None detected.</p>
@@ -311,17 +346,26 @@ export default function App() {
           <strong>◈ BriefReady</strong>
           <span> AI Workspace</span>
         </div>
-        <div className="br-pill">Request Analyzer</div>
+
+        <div className="br-pill">
+          Request Analyzer
+        </div>
       </header>
 
       <main className="br-main">
-        <div className="br-eyebrow">✦ REQUIREMENTS WORKSPACE</div>
+        <div className="br-eyebrow">
+          ✦ REQUIREMENTS WORKSPACE
+        </div>
+
         <h1>Project Request Analyzer</h1>
+
         <p className="br-muted">
           From vague client requests to actionable project briefs.
         </p>
 
-        {error && <div className="br-error">{error}</div>}
+        {error && (
+          <div className="br-error">{error}</div>
+        )}
 
         <section className="br-card">
           <div className="br-eyebrow">01 / INPUT</div>
@@ -339,6 +383,7 @@ export default function App() {
               setScope(null);
               setAnswers({});
               setValidation({});
+              setError("");
             }}
           />
 
@@ -358,7 +403,9 @@ export default function App() {
               disabled={locked}
               onClick={analyze}
             >
-              {busy === "analyze" ? "Analyzing..." : "✦ Analyze Request"}
+              {busy === "analyze"
+                ? "Analyzing..."
+                : "✦ Analyze Request"}
             </button>
 
             <button disabled={locked} onClick={reset}>
@@ -370,14 +417,22 @@ export default function App() {
         {analysis && (
           <>
             <section className="br-card">
-              <div className="br-eyebrow">02 / ANALYSIS</div>
+              <div className="br-eyebrow">
+                02 / ANALYSIS
+              </div>
+
               <h2>Project Readiness</h2>
+
               <p className="br-muted">
-                Estimated coverage with AI-validated clarifications.
+                Estimated coverage with AI-validated
+                clarifications.
               </p>
 
               <div className="br-score">{score}%</div>
-              <p>Original: {originalScore}% → Current: {score}%</p>
+
+              <p>
+                Original: {originalScore}% → Current: {score}%
+              </p>
 
               <div className="br-progress">
                 <div style={{ width: `${score}%` }} />
@@ -385,13 +440,19 @@ export default function App() {
 
               <div className="br-stats">
                 <div>
-                  <strong>{analysis.requirements?.length || 0}</strong>
+                  <strong>
+                    {analysis.requirements?.length || 0}
+                  </strong>
                   Requirements
                 </div>
+
                 <div>
-                  <strong>{analysis.contradictions?.length || 0}</strong>
+                  <strong>
+                    {analysis.contradictions?.length || 0}
+                  </strong>
                   Conflicts
                 </div>
+
                 <div>
                   <strong>{pendingCount}</strong>
                   Pending details
@@ -400,8 +461,12 @@ export default function App() {
             </section>
 
             <section className="br-card">
-              <div className="br-eyebrow">PROJECT HEALTH</div>
+              <div className="br-eyebrow">
+                PROJECT HEALTH
+              </div>
+
               <h2>Risk Indicator</h2>
+
               <h3>
                 {analysis.contradictions?.length
                   ? "High Risk"
@@ -409,6 +474,7 @@ export default function App() {
                   ? "Medium Risk"
                   : "Low Risk"}
               </h3>
+
               <p className="br-muted">
                 Preliminary indicator, not a delivery guarantee.
               </p>
@@ -420,7 +486,9 @@ export default function App() {
               {(analysis.requirements || []).map((r, i) => (
                 <div className="br-item" key={i}>
                   <strong>{r.name}</strong>
-                  <p className="br-muted">Evidence: {r.evidence}</p>
+                  <p className="br-muted">
+                    Evidence: {r.evidence}
+                  </p>
                 </div>
               ))}
             </section>
@@ -429,9 +497,15 @@ export default function App() {
             {items("⚠ Contradictions", analysis.contradictions)}
 
             <section className="br-card">
-              <div className="br-eyebrow">INFORMATION TRACKER</div>
+              <div className="br-eyebrow">
+                INFORMATION TRACKER
+              </div>
+
               <h2>Missing Information</h2>
-              <p>{resolvedCount} / {missing.length} resolved</p>
+
+              <p>
+                {resolvedCount} / {missing.length} resolved
+              </p>
 
               {missing.map((detail, i) => (
                 <div className="br-item" key={i}>
@@ -443,7 +517,9 @@ export default function App() {
                     value={answers[i] || ""}
                     disabled={locked}
                     placeholder="Enter client clarification..."
-                    onChange={e => updateAnswer(i, e.target.value)}
+                    onChange={e =>
+                      updateAnswer(i, e.target.value)
+                    }
                   />
 
                   <div className="br-actions">
@@ -459,11 +535,13 @@ export default function App() {
                   </div>
 
                   {validation[i] && (
-                    <div className={
-                      validation[i].resolved
-                        ? "br-success"
-                        : "br-warning"
-                    }>
+                    <div
+                      className={
+                        validation[i].resolved
+                          ? "br-success"
+                          : "br-warning"
+                      }
+                    >
                       <strong>
                         {validation[i].resolved
                           ? "✓ Resolved"
@@ -495,7 +573,10 @@ export default function App() {
             </section>
 
             <section className="br-card">
-              <div className="br-eyebrow">SCOPE INTELLIGENCE</div>
+              <div className="br-eyebrow">
+                SCOPE INTELLIGENCE
+              </div>
+
               <h2>Scope Change Detector</h2>
 
               <p className="br-muted">
@@ -534,7 +615,9 @@ export default function App() {
                   disabled={locked}
                   onClick={compareScope}
                 >
-                  {busy === "scope" ? "Comparing..." : "Compare Scope"}
+                  {busy === "scope"
+                    ? "Comparing..."
+                    : "Compare Scope"}
                 </button>
               </div>
 
@@ -542,10 +625,12 @@ export default function App() {
                 <>
                   <h3>Scope Change Report</h3>
                   <p>Estimated Risk: {scope.risk}</p>
+
                   {items("Added Requirements", scope.added)}
                   {items("Removed Requirements", scope.removed)}
                   {items("Modified Requirements", scope.modified)}
                   {items("Unchanged Requirements", scope.unchanged)}
+
                   <h3>Potential Impact</h3>
                   <p>{scope.impact}</p>
                 </>
@@ -557,7 +642,10 @@ export default function App() {
         {brief && (
           <>
             <section className="br-card">
-              <div className="br-eyebrow">04 / PROJECT BRIEF</div>
+              <div className="br-eyebrow">
+                04 / PROJECT BRIEF
+              </div>
+
               <h2>{brief.title}</h2>
               <p>{brief.overview}</p>
 
@@ -585,7 +673,10 @@ export default function App() {
 
             {brief.executionPlan && (
               <section className="br-card">
-                <div className="br-eyebrow">05 / AI EXECUTION PLAN</div>
+                <div className="br-eyebrow">
+                  05 / AI EXECUTION PLAN
+                </div>
+
                 <h2>Intelligent Development Planner</h2>
 
                 {items(
@@ -597,7 +688,10 @@ export default function App() {
 
                 {(brief.executionPlan.tasks || []).map((t, i) => (
                   <div className="br-item" key={i}>
-                    <div className="br-eyebrow">TASK {i + 1}</div>
+                    <div className="br-eyebrow">
+                      TASK {i + 1}
+                    </div>
+
                     <h3>{t.task}</h3>
                     <p>Priority: {t.priority}</p>
                     <p>Estimated duration: {t.duration}</p>
@@ -626,12 +720,16 @@ export default function App() {
                 ))}
 
                 <p className="br-muted">
-                  AI-generated estimates should be validated before implementation.
+                  AI-generated estimates should be validated
+                  before implementation.
                 </p>
               </section>
             )}
 
-            <button className="br-primary" onClick={downloadPDF}>
+            <button
+              className="br-primary"
+              onClick={downloadPDF}
+            >
               ↓ Download Project PDF
             </button>
           </>
