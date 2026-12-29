@@ -1,218 +1,110 @@
-# 🚀 BriefReady – AI Requirements Intelligence
 
-> Turn vague client requests into actionable project briefs.
+# BriefReady
 
-BriefReady is an AI-powered requirements workspace designed to
-help developers, startups and project managers understand client
-requirements before development begins.
+AI-Powered Requirements Intelligence & Project Planning Workspace
 
-## 🌐 Live Demo
+**CodeWarriors India 2026 | Round 3 Finalist**  
+**Team:** CodeNova
 
-- Frontend: https://briefready-frontend-eta.vercel.app/
-- Backend: https://briefready-backend-pi.vercel.app/
+[Live Demo](https://briefready-frontend-eta.vercel.app/) · [Source Code](https://github.com/ishikasaxena55/BriefReady)
 
-## 🎯 Problem Statement
+## 1. Problem Statement
 
-Unclear client requirements often lead to:
+Client requests often contain unclear requirements, contradictory instructions and changing project scope. These issues make it difficult for development teams to plan tasks and estimate the impact of changes.
 
-- Project delays
-- Scope creep
-- Miscommunication
-- Conflicting requirements
-- Budget overruns
-- Unnecessary rework
+## 2. Our Solution
 
-## 💡 Our Solution
+BriefReady converts unstructured client requests into structured project briefs and execution plans. It helps teams identify conflicts, clarify requirements, manage project versions and trace requirements to development tasks.
 
-BriefReady uses Generative AI to analyze client requests,
-identify missing information, validate clarifications and
-generate structured project briefs and development plans.
+## 3. Round 3 — Three Major Improvements
 
-## ✨ Key Features
+### Advanced Conflict Detection Engine
+- Detects contradictory requirements.
+- Distinguishes current scope from future scope.
+- Suggests clarification and conflict resolution.
+- Supports requirement validation before planning.
 
-### 1. AI Request Analyzer
-Extracts requirements from natural language client requests.
+### Persistent Project Workspace
+- Saves and restores projects using Neon PostgreSQL.
+- Maintains project version history.
+- Compares saved versions to identify requirement changes.
 
-### 2. Project Readiness Score
-Estimates requirement completeness and project readiness.
+### Requirement-to-Task Traceability
+- Maps requirements to development tasks.
+- Organizes tasks into milestones.
+- Provides acceptance criteria.
+- Helps identify tasks affected by requirement changes.
 
-### 3. Contradiction Detection
-Identifies potentially conflicting requirements.
+## 4. Core Features
 
-### 4. Smart Clarification
-Generates targeted questions to resolve missing information.
+- AI Request Analyzer
+- Cloud Project Workspace
+- Project Brief Generator
+- Execution Plan Generator
+- Scope Detector
+- Requirement Traceability
+- Impact Simulator
+- PDF Export
 
-### 5. AI Answer Validation
-Validates client responses and updates requirement coverage.
+## 5. System Architecture
 
-### 6. Scope Change Detector
-Compares original and revised requests to identify:
-- Added requirements
-- Removed requirements
-- Modified requirements
-- Unchanged requirements
-- Potential project impact
+Client Request  
+↓  
+React + Vite Frontend  
+↓  
+Express.js Backend  
+↓  
+Gemini AI + Neon PostgreSQL  
+↓  
+Project Brief, Execution Plan and Traceability
 
-### 7. Project Brief Generator
-Generates structured project documentation including:
-- Requirements
-- Excluded features
-- Budget
-- Timeline
-- Risks
-- Deliverables
+## 6. Technology Stack
 
-### 8. Intelligent Development Planner
-Generates:
-- Development tasks
-- Priority levels
-- Estimated durations
-- Project milestones
-- Risk mitigation suggestions
+| Layer | Technology |
+|---|---|
+| Frontend | React.js, Vite, CSS |
+| Backend | Node.js, Express.js |
+| AI Engine | Gemini 2.5 Flash |
+| Database | Neon PostgreSQL |
+| Deployment | Vercel |
+| PDF Export | jsPDF |
 
-### 9. PDF Export
-Download generated project briefs as PDF documents.
+## 7. Example Demo Scenario
 
-## 🛠️ Technology Stack
+An e-commerce client requests online payment integration but also asks to exclude it from the first release.
 
-| Technology | Purpose |
-|------------|---------|
-| React.js | Frontend |
-| Vite | Build Tool |
-| JavaScript | Programming Language |
-| CSS | User Interface |
-| Node.js | Backend Runtime |
-| Express.js | REST API |
-| Google Gemini AI | AI Intelligence |
-| Zod | Data Validation |
-| jsPDF | PDF Generation |
-| Vercel | Cloud Deployment |
-| GitHub | Version Control |
+BriefReady identifies the contradiction and suggests clarifying whether payment integration belongs to the MVP or a future release.
 
-## 🏗️ System Architecture
+After clarification, the user can generate a project brief, map requirements to tasks and compare saved project versions.
 
-Client Request
-      ↓
-React + Vite Frontend
-      ↓
-Express.js Backend
-      ↓
-Google Gemini AI
-      ↓
-Requirements Analysis
-      ↓
-Clarification Validation
-      ↓
-Project Brief & Development Planner
-      ↓
-PDF Export
+## 8. Testing Checklist
 
-## 📂 Project Structure
+- Requirement analysis
+- Conflict detection and clarification
+- Cloud project save and restore
+- Version comparison
+- Requirement-to-task mapping
+- Impact simulation
+- PDF export
 
-BriefReady/
-├── frontend/
-│   ├── src/
-│   ├── public/
-│   └── package.json
-│
-├── backend-app/
-│   ├── server.js
-│   └── package.json
-│
-├── .gitignore
-└── README.md
-
-## 🔌 API Endpoints
-
-| Method | Endpoint | Purpose |
-|--------|----------|---------|
-| GET | / | Backend Health Check |
-| POST | /api/analyze | Analyze Request |
-| POST | /api/validate-clarification | Validate Answers |
-| POST | /api/generate-brief | Generate Brief |
-| POST | /api/compare-scope | Compare Scope |
-
-## ⚙️ Local Installation
-
-### Prerequisites
-
-- Node.js
-- npm
-- Google Gemini API Key
-
-### Clone Repository
-
-git clone https://github.com/ishikasaxena55/BriefReady.git
-
-cd BriefReady
-
-### Backend Setup
-
-cd backend-app
-
-npm install
-
-Create a .env file inside backend-app:
-
-GEMINI_API_KEY=your_api_key
-
-npm start
-
-### Frontend Setup
-
-Open a new terminal from the project root.
-
-cd frontend
-
-npm install
-
-npm run dev
-
-### Frontend Environment Variable
-
-Create a .env file inside frontend:
-
-VITE_API_URL=http://localhost:5000
-
-## 🔒 Security
-
-- API keys are stored in backend environment variables.
-- Sensitive credentials should never be committed.
-- AI-generated outputs should be reviewed before implementation.
-
-## 🚀 Future Enhancements
+## 9. Future Roadmap
 
 - Multi-user collaboration
-- Project history and database integration
-- Jira and GitHub integration
-- Advanced requirement traceability
-- Team-based project management
-- Cost and resource estimation
+- Role-based access control
+- Jira integration
+- GitHub integration
+- Advanced project analytics
 
-## 🌍 Target Users
+## 10. Team CodeNova
 
-- Software Developers
-- Project Managers
-- Startups
-- Business Analysts
-- Freelancers
-- Software Development Teams
+- Team Leader: Ishika Saxena
+- Team Member: Navya Gupta
 
-## 🏆 Hackathon Project
+## 11. Project Links
 
-Developed for Quantumard National Hackathon 2027.
-
-**Team Name:** CodeNova
-
-**Project Name:** BriefReady
-
-**Domain:** Artificial Intelligence & Software Engineering
-
-## 📜 Disclaimer
-
-AI-generated recommendations, readiness scores and development
-estimates are preliminary and should be validated by humans.
+- [Live Application](https://briefready-frontend-eta.vercel.app/)
+- [GitHub Repository](https://github.com/ishikasaxena55/BriefReady)
 
 ---
 
-⭐ If you like this project, consider giving it a star.
+Built by Team CodeNova for CodeWarriors India 2026.

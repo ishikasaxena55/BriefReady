@@ -1,7 +1,15 @@
+import { useState } from "react";
 
-import { useState, useEffect } from "react";
+export default function ScopeDetector(props) {
+  return (
+    <ScopeDetectorContent
+      key={props.original || ""}
+      {...props}
+    />
+  );
+}
 
-export default function ScopeDetector({
+function ScopeDetectorContent({
   original = "",
   api,
   onReport
@@ -10,12 +18,6 @@ export default function ScopeDetector({
   const [report, setReport] = useState(null);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-
-  useEffect(() => {
-    setReport(null);
-    setError("");
-    onReport?.(null);
-  }, [original]);
 
   async function compare() {
     if (!original.trim()) {
@@ -64,6 +66,7 @@ export default function ScopeDetector({
     setUpdated(
       "Build an ecommerce website with user login, product search, shopping cart and mobile-friendly design. Add wishlist, product reviews and live chat support. Exclude online payment and email notifications."
     );
+
     setReport(null);
     setError("");
     onReport?.(null);
