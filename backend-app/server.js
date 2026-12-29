@@ -15,6 +15,10 @@ const pool = new Pool({
     rejectUnauthorized: false
   }
 });
+console.log(
+  "DB hostname:",
+  new URL(process.env.DATABASE_URL).hostname
+);
 
 const app = express();
 
